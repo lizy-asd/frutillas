@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍓 Frutillas con Chocolate 🍫</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", system-ui, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to bottom, #ffb6c1 0%, #d2691e 100%);
+      overflow: hidden;
+      color: #fff;
+      padding: 16px;
+    }
+
+    .card {
+      position: relative;
+      width: 90%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 24px 20px 30px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      z-index: 1;
+    }
+
+    .card h1 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: #ffe4e1;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    .card p.sub {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
+
+    .question {
+      margin: 16px 0 20px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-yes {
+      background: #ff1744;
+      color: #fff;
+      box-shadow: 0 5px 18px rgba(255, 23, 68, 0.6);
+    }
+
+    .btn-no {
+      background: #ffe4b5;
+      color: #8b0000;
+      box-shadow: 0 5px 18px rgba(255, 228, 181, 0.6);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .answer {
+      min-height: 50px;
+      font-size: 1rem;
+      margin-top: 10px;
+    }
+
+    .answer span {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .extra-message {
+      margin-top: 18px;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    /* 🍓 Animación de frutillas cayendo */
+    .strawberry {
+      position: fixed;
+      top: -60px;
+      font-size: 30px;
+      animation: fall linear forwards;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Adaptación para celulares */
+    @media (max-width: 600px) {
+      .card h1 { font-size: 1.6rem; }
+      .question { font-size: 1.1rem; }
+      .btn { font-size: 0.95rem; padding: 8px 14px; }
+      .strawberry { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🍓 Oye hermana 🍫</h1>
+    <p class="sub">Tengo una pregunta muy seria 😏</p>
+    <p class="question">¿Podrías preparar frutillas con chocolate hoy? 👀</p>
+
+    <div class="buttons">
+      <button class="btn btn-yes" id="btnYes">Sí, obvio 😋</button>
+      <button class="btn btn-no" id="btnNo">Naaa, flojera 😴</button>
+    </div>
+
+    <div class="answer" id="answerText"></div>
+
+    <p class="extra-message">
+     di que si porfis T.T
+    </p>
+  </div>
+
+  <script>
+    const btnYes = document.getElementById("btnYes");
+    const btnNo = document.getElementById("btnNo");
+    const answerText = document.getElementById("answerText");
+
+    btnYes.addEventListener("click", () => {
+      answerText.innerHTML =
+        '<span>🍓 Eres la mejor chef de frutillas del mundo 😍 🍫</span>';
+      dropStrawberries(20);
+    });
+
+    btnNo.addEventListener("click", () => {
+      answerText.innerHTML =
+        '<span>yapo u u plis plis</span>';
+      dropStrawberries(10);
+    });
+
+    // 🍓 Genera las frutillas cayendo
+    function createStrawberry() {
+      const strawberry = document.createElement("span");
+      strawberry.classList.add("strawberry");
+      strawberry.textContent = "🍓";
+      strawberry.style.left = Math.random() * 100 + "vw";
+      const duration = 3 + Math.random() * 2;
+      strawberry.style.animationDuration = duration + "s";
+      strawberry.style.fontSize = 24 + Math.random() * 12 + "px";
+      document.body.appendChild(strawberry);
+      setTimeout(() => strawberry.remove(), duration * 1000);
+    }
+
+    // Frutillas cayendo constantemente
+    setInterval(() => {
+      createStrawberry();
+    }, 700);
+
+    // Explosión de frutillas al hacer clic
+    function dropStrawberries(amount) {
+      for (let i = 0; i < amount; i++) {
+        setTimeout(() => createStrawberry(), i * 80);
+      }
+    }
+  </script>
+</body>
+</html>
